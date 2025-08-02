@@ -1,0 +1,28 @@
+---
+- hosts: db
+  become: yes
+  vars:
+    l_name: Jeaph
+  tasks:
+
+  - name: Check uptime
+    command: free
+    register: mem_output
+
+  - name: Display memory output
+    debug:
+      var: mem_output.stdout
+
+  - name: Display vars
+    debug:
+      var: l_name
+
+  - name: Debug module
+    debug:
+      msg: "Hello from my playbook"
+
+  - name: Create file
+    file: 
+      path: /tmp/test
+      state: touch
+    register: file_output 

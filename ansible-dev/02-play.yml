@@ -1,0 +1,25 @@
+---
+- hosts: ws
+  become: yes
+  ignore_errors: yes
+  become_user: root
+  tasks:
+
+  - name: Install Apache 
+    command: sudo yum install -y httpd
+  - name: start the apache httpd service
+    service:
+      name: httpd
+      state: started
+  - name: Create index.html file
+    file:
+      path: /var/www/html/index.html
+      state: touch
+  - name: Add content to index.html
+    copy:
+      dest: /var/www/html/index.html
+      content: |
+        <h1>Hello, World! This is my first Ansible playbook.</h1>
+        <h1>Build by Jeaph Titalom !</h1>
+    tags: 
+      - copy

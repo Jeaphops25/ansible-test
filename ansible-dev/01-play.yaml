@@ -1,0 +1,35 @@
+---
+- hosts: ws
+  become: yes
+  #become_user: root
+  gather_facts: yes
+  tasks:
+
+    - name: Check memory
+      shell: fuckedup
+      ignore_errors: yes
+
+    - name: Create file
+      file:
+        path: /tmp/playbooks
+        state: touch
+   
+    - name: Create a directory
+      file:
+        state: directory
+        path: /tmp/learning
+    
+    - name: Create Group
+      group:
+        name: security
+        state: present
+    
+    - name: Set set_fact
+      set_fact: pkg_mgr=yum
+
+    - name: Install apache
+      command: sudo yum install -y httpd
+    - name: Check uptime 
+      shell: uptime
+    - name: Command
+      shell: cat /etc/passwd |grep root # | , > , >> , &&
